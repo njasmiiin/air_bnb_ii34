@@ -11,7 +11,7 @@ User = get_user_model()
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["id", "username", "email", "role", "phone_number", "avatar"]
+        fields = ["id", "username", "email", "role"]
         read_only_fields = ["id", "role"]
 
 
@@ -20,7 +20,7 @@ class UserRegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "username", "email", "password", "role", "phone_number"]
+        fields = ["id", "username", "email", "password", "role"]
         extra_kwargs = {"role": {"required": False}}
 
     def validate_role(self, value):
